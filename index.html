@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vandish Shah | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Configuration -->
+    <script src="config.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-text" id="navName">Vandish</span>
+                <span class="logo-cursor">|</span>
+            </a>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#hobbies" class="nav-link">Hobbies</a></li>
+                <li id="authLink"><a href="login.html" class="nav-link btn-login">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-background">
+            <div class="floating-shape shape-1"></div>
+            <div class="floating-shape shape-2"></div>
+            <div class="floating-shape shape-3"></div>
+            <div class="floating-shape shape-4"></div>
+            <div class="floating-shape shape-5"></div>
+            <div class="grid-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">Portfolio</div>
+            <h1 class="hero-title">
+                <span class="greeting">Hello, I'm</span>
+                <span class="name gradient-text" id="heroName">Vandish Shah</span>
+            </h1>
+            <p class="hero-tagline">
+                <span class="typed-text"></span>
+                <span class="cursor">|</span>
+            </p>
+            <div class="hero-cta">
+                <a href="#about" class="btn btn-primary">
+                    <span>Explore My Journey</span>
+                    <i class="fas fa-arrow-down"></i>
+                </a>
+                <a href="login.html" class="btn btn-secondary">
+                    <span>Get In Touch</span>
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+            <div class="scroll-indicator">
+                <span>Scroll</span>
+                <div class="scroll-arrow"></div>
+            </div>
+        </div>
+        <div class="hero-particles" id="particles"></div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">My Journey</span>
+                <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="about-content">
+                <div class="about-card glass-card">
+                    <div class="about-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Education</h3>
+                    <div class="timeline" id="educationTimeline">
+                        <!-- Education loaded from config.js -->
+                    </div>
+                </div>
+                <div class="about-visual">
+                    <div class="about-image-container">
+                        <div class="about-image-frame">
+                            <div class="about-image">
+                                <img id="profileImg" src="Vandish.jpeg" alt="Vandish Shah" style="width:100%;height:100%;object-fit:cover;border-radius:25px;display:block;">
+                            </div>
+                        </div>
+                        <div class="about-decoration"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">What I Can Do</span>
+                <h2 class="section-title">My <span class="gradient-text">Skills</span></h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="skills-grid" id="skillsGrid">
+                <!-- Skills loaded from config.js -->
+            </div>
+            <div class="skills-icons" id="skillsIcons">
+                <!-- Skills icons loaded from config.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Hobbies Section -->
+    <section class="hobbies" id="hobbies">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Beyond Work</span>
+                <h2 class="section-title">My <span class="gradient-text">Hobbies</span></h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="hobbies-grid" id="hobbiesGrid">
+                <!-- Hobbies loaded from config.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="logo-text" id="footerName">Vandish Shah</span>
+                </div>
+                <p class="footer-text" id="footerTagline">Building Tomorrow's Solutions with Today's Technology</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link" id="linkedinLink"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-link" id="githubLink"><i class="fab fa-github"></i></a>
+                    <a href="#" class="social-link" id="twitterLink"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link" id="instagramLink"><i class="fab fa-instagram"></i></a>
+                </div>
+                <p class="footer-copyright" id="footerCopyright">&copy; 2024 Vandish Shah. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Check login status and protect portfolio
+        document.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            
+            if (!isLoggedIn) {
+                // User not logged in - show access denied overlay
+                showAccessDenied();
+                return;
+            }
+            
+            // Update auth button based on login status
+            const authLink = document.getElementById('authLink');
+            if (authLink) {
+                authLink.innerHTML = '<a href="logout.html" class="nav-link btn-login">Logout</a>';
+            }
+            
+            // Load configuration values dynamically
+            loadPortfolioConfig();
+        });
+        
+        function showAccessDenied() {
+            // Hide all content
+            document.body.innerHTML = `
+                <div class="access-denied">
+                    <div class="access-denied-card">
+                        <div class="access-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h1>Access Restricted</h1>
+                        <p>This portfolio is private. You need to login to view its contents.</p>
+                        <div class="access-buttons">
+                            <a href="register.html" class="btn btn-primary">
+                                <i class="fas fa-user-plus"></i> Register First
+                            </a>
+                            <a href="login.html" class="btn btn-secondary">
+                                <i class="fas fa-sign-in-alt"></i> Login
+                            </a>
+                        </div>
+                        <p class="access-note">New users must register first, then login to access the portfolio.</p>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function loadPortfolioConfig() {
+            
+            // Load configuration values dynamically
+            if (window.portfolioConfig) {
+                const cfg = window.portfolioConfig;
+                
+                // Set name everywhere
+                document.getElementById('navName').textContent = cfg.name.split(' ')[0];
+                document.getElementById('heroName').textContent = cfg.name;
+                document.getElementById('footerName').textContent = cfg.name;
+                document.title = cfg.name + ' | Portfolio';
+                
+                // Set tagline
+                document.getElementById('footerTagline').textContent = cfg.tagline;
+                
+                // Set copyright year
+                document.getElementById('footerCopyright').innerHTML = '&copy; ' + cfg.createdYear + ' ' + cfg.name + '. All rights reserved.';
+                
+                // Load education
+                const eduTimeline = document.getElementById('educationTimeline');
+                if (eduTimeline && cfg.education) {
+                    let eduHTML = '';
+                    cfg.education.forEach(edu => {
+                        eduHTML += `
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <span class="timeline-date">${edu.status}</span>
+                                <h4>${edu.degree}</h4>
+                                <p>${edu.institution}</p>
+                            </div>
+                        </div>`;
+                    });
+                    eduTimeline.innerHTML = eduHTML;
+                }
+                
+                // Load skills
+                const skillsGrid = document.getElementById('skillsGrid');
+                if (skillsGrid && cfg.skills) {
+                    let skillsHTML = '';
+                    const categories = ['frontend', 'programming', 'data'];
+                    categories.forEach((cat, index) => {
+                        if (cfg.skills[cat]) {
+                            const skillCat = cfg.skills[cat];
+                            let itemsHTML = '';
+                            skillCat.items.forEach(item => {
+                                itemsHTML += `
+                        <div class="skill-item" data-skill="${item.level}">
+                            <div class="skill-info">
+                                <span class="skill-name">${item.name}</span>
+                                <span class="skill-percentage">${item.level}%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress"></div>
+                            </div>
+                        </div>`;
+                            });
+                            skillsHTML += `
+                <div class="skill-category">
+                    <div class="skill-category-header">
+                        <i class="fas ${skillCat.icon}"></i>
+                        <h3>${skillCat.title}</h3>
+                    </div>
+                    <div class="skill-items">
+                        ${itemsHTML}
+                    </div>
+                </div>`;
+                        }
+                    });
+                    skillsGrid.innerHTML = skillsHTML;
+                    
+                    // Initialize skill bars animation after loading skills
+                    setTimeout(initSkillBars, 100);
+                }
+                
+                // Load skills icons
+                const skillsIcons = document.getElementById('skillsIcons');
+                if (skillsIcons && cfg.skillsIcons) {
+                    let iconsHTML = '';
+                    cfg.skillsIcons.forEach(skill => {
+                        iconsHTML += `
+                <div class="skill-icon-box">
+                    <i class="${skill.icon}" style="color: ${skill.color}"></i>
+                    <span>${skill.name}</span>
+                </div>`;
+                    });
+                    skillsIcons.innerHTML = iconsHTML;
+                }
+                
+                // Load hobbies
+                const hobbiesGrid = document.getElementById('hobbiesGrid');
+                if (hobbiesGrid && cfg.hobbies) {
+                    let hobbiesHTML = '';
+                    cfg.hobbies.forEach((hobby, index) => {
+                        hobbiesHTML += `
+                <div class="hobby-card">
+                    <div class="hobby-card-inner">
+                        <div class="hobby-card-front">
+                            <div class="hobby-icon">
+                                <i class="fas ${hobby.icon}"></i>
+                            </div>
+                            <h3>${hobby.name}</h3>
+                            <p>${hobby.name.split(' ')[1] || 'Activity'}</p>
+                        </div>
+                        <div class="hobby-card-back">
+                            <p>${hobby.description}</p>
+                            <div class="hobby-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+                    });
+                    hobbiesGrid.innerHTML = hobbiesHTML;
+                }
+                
+                // Set social links
+                if (cfg.social) {
+                    if (cfg.social.linkedin) document.getElementById('linkedinLink').href = cfg.social.linkedin;
+                    if (cfg.social.github) document.getElementById('githubLink').href = cfg.social.github;
+                    if (cfg.social.twitter) document.getElementById('twitterLink').href = cfg.social.twitter;
+                    if (cfg.social.instagram) document.getElementById('instagramLink').href = cfg.social.instagram;
+                }
+            }
+        }
+    </script>
+</body>
+</html>

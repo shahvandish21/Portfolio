@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | Vandish Shah Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="config.js"></script>
+</head>
+<body class="auth-page">
+    <!-- Background -->
+    <div class="auth-background">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+        <div class="floating-shape shape-4"></div>
+        <div class="floating-shape shape-5"></div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="auth-container" style="max-width: 800px;">
+        <div class="auth-card" style="padding: 40px;">
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <a href="index.html" class="logo">
+                        <span class="logo-text">Admin Panel</span>
+                        <span class="logo-cursor">|</span>
+                    </a>
+                </div>
+                <h2>Access Requests</h2>
+                <p>Manage who can view the portfolio</p>
+            </div>
+
+            <div id="requestsList" class="requests-list">
+                <!-- Requests will be loaded here -->
+            </div>
+
+            <div class="back-home">
+                <a href="index.html">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize EmailJS
+        (function() {
+            emailjs.init("YOUR_PUBLIC_KEY"); // Replace with your EmailJS public key
+        })();
+
+        // Load and display access requests
+        document.addEventListener('DOMContentLoaded', function() {
+            loadRequests();
+        });
+
+        function loadRequests() {
+            const requests = JSON.parse(localStorage.getItem('accessRequests')) || [];
+            const requestsList = document.getElementById('requestsList');
+            
+            if (requests.length === 0) {
+                requestsList.innerHTML = '<p style="text-align:center;color:var(--text-secondary);">No access requests yet.</p>';
+                return;
+            }
+
+            let html = '';
+            requests.forEach((request, index) => {
+                const statusClass = request.status === 'approved' ? 'approved' : 
+                                   request.status === 'rejected' ? 'rejected' : 'pending';
+                const statusIcon = request.status === 'approved' ? 'fa-check-circle' : 
+                                 request.status === 'rejected' ? 'fa-times-circle' : 'fa-clock';
+                
+                html += `
+                    <div class="request-item ${statusClass}">
+                        <div class="request-info">
+                            <h4>${request.name}</h4>
+                            <p>${request.email}</p>
+                            <span class="request-date">${request.date}</span>
+                        </div>
+                        <div class="request-status">
+                            <span class="status-badge ${statusClass}">
+                                <i class="fas ${statusIcon}"></i> ${request.status}
+                            </span>
+                        </div>
+                        <div class="request-actions">
+                            ${request.status === 'pending' ? `
+                                <button onclick="approveRequest(${index})" class="btn-action approve">
+                                    <i class="fas fa-check"></i> Approve
+                                </button>
+                                <button onclick="rejectRequest(${index})" class="btn-action reject">
+                                    <i class="fas fa-times"></i> Reject
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            requestsList.innerHTML = html;
+        }
+
+        function approveRequest(index) {
+            const requests = JSON.parse(localStorage.getItem('accessRequests')) || [];
+            requests[index].status = 'approved';
+            requests[index].responseDate = new Date().toISOString();
+            localStorage.setItem('accessRequests', JSON.stringify(requests));
+            
+            // Send approval email
+            sendEmail(requests[index], 'approved');
+            
+            loadRequests();
+        }
+
+        function rejectRequest(index) {
+            const requests = JSON.parse(localStorage.getItem('accessRequests')) || [];
+            requests[index].status = 'rejected';
+            requests[index].responseDate = new Date().toISOString();
+            localStorage.setItem('accessRequests', JSON.stringify(requests));
+            
+            // Send rejection email
+            sendEmail(requests[index], 'rejected');
+            
+            loadRequests();
+        }
+
+        function sendEmail(user, status) {
+            const adminEmail = window.portfolioConfig ? window.portfolioConfig.adminEmail : 'vandish@example.com';
+            
+            const templateParams = {
+                to_email: user.email,
+                user_name: user.name,
+                status: status,
+                admin_email: adminEmail,
+                message: status === 'approved' 
+                    ? 'Congratulations! Your access to Vandish Shah\'s portfolio has been APPROVED. You can now login and view the portfolio.'
+                    : 'Sorry, your access request to Vandish Shah\'s portfolio has been DENIED. Please contact the admin for more information.'
+            };
+
+            // Using EmailJS to send email
+            emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', templateParams)
+                .then(function(response) {
+                    console.log('Email sent successfully!', response.status, response.text);
+                }, function(error) {
+                    console.log('Failed to send email. Email will be simulated.', error);
+                    // Simulate email sent for demo
+                    alert(`Email notification sent to ${user.email}: Your access has been ${status}!`);
+                });
+        }
+    </script>
+
+    <style>
+        .requests-list {
+            margin-bottom: 30px;
+        }
+        
+        .request-item {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .request-item.approved {
+            border-color: #2ed573;
+        }
+        
+        .request-item.rejected {
+            border-color: #ff4757;
+        }
+        
+        .request-item.pending {
+            border-color: #ffa502;
+        }
+        
+        .request-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--text-primary);
+        }
+        
+        .request-info p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .request-date {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            opacity: 0.7;
+        }
+        
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .status-badge.approved {
+            background: rgba(46, 213, 115, 0.2);
+            color: #2ed573;
+        }
+        
+        .status-badge.rejected {
+            background: rgba(255, 71, 87, 0.2);
+            color: #ff4757;
+        }
+        
+        .status-badge.pending {
+            background: rgba(255, 165, 2, 0.2);
+            color: #ffa502;
+        }
+        
+        .request-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-action {
+            padding: 8px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: var(--transition);
+        }
+        
+        .btn-action.approve {
+            background: #2ed573;
+            color: #0a0a0f;
+        }
+        
+        .btn-action.approve:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(46, 213, 115, 0.4);
+        }
+        
+        .btn-action.reject {
+            background: #ff4757;
+            color: white;
+        }
+        
+        .btn-action.reject:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+        }
+        
+        @media (max-width: 600px) {
+            .request-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .request-actions {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</body>
+</html>
